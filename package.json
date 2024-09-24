@@ -5,11 +5,11 @@
   "main": "index.js",
   "license": "MIT",
   "scripts": {
-    "start:server": "cd server && yarn run start:dev",
-    "dev": "npx nodemon --exec ts-node ./server/index.ts",
-    "start:client": "cd client && yarn dev",
+    "start:server": "node init && cd server && yarn run start:dev",
+    "dev": "node init && npx nodemon --exec ts-node ./server/index.ts",
+    "start:client": "node init && cd client && yarn dev",
     "mern": "concurrently -n 'server,client' -c 'yellow,blue' \"yarn run start:server\" \"yarn run start:client\"",
-    "build": "npm start build"
+    "build": "node init && npm start build"
   },
   "dependencies": {
     "concurrently": "^9.0.0",
